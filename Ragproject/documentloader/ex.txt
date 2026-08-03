@@ -1,0 +1,267 @@
+# Artificial Intelligence Knowledge Base
+
+## What is Artificial Intelligence?
+
+Artificial Intelligence (AI) is the branch of computer science that focuses on building systems capable of performing tasks that normally require human intelligence. These tasks include reasoning, problem solving, decision making, language understanding, and perception.
+
+AI can be categorized into Narrow AI, General AI, and Super AI. Narrow AI is designed for a specific task such as image recognition or language translation. General AI is a theoretical system capable of performing any intellectual task that a human can do. Super AI is a hypothetical intelligence that surpasses human intelligence.
+
+------------------------------------------------------------
+
+## Machine Learning
+
+Machine Learning is a subset of Artificial Intelligence where computers learn patterns from data rather than being explicitly programmed.
+
+There are three major types of machine learning:
+
+1. Supervised Learning
+   - Uses labeled data.
+   - Examples include spam detection and house price prediction.
+
+2. Unsupervised Learning
+   - Uses unlabeled data.
+   - Examples include customer segmentation and clustering.
+
+3. Reinforcement Learning
+   - Learns by interacting with an environment.
+   - Used in robotics and game playing.
+
+------------------------------------------------------------
+
+## Deep Learning
+
+Deep Learning is a specialized branch of Machine Learning that uses Artificial Neural Networks with multiple hidden layers.
+
+Popular deep learning architectures include:
+
+- CNN (Convolutional Neural Networks)
+- RNN (Recurrent Neural Networks)
+- LSTM
+- Transformers
+
+Deep learning performs exceptionally well on image recognition, speech recognition, and natural language processing tasks.
+
+------------------------------------------------------------
+
+## Transformers
+
+The Transformer architecture was introduced in 2017 through the paper "Attention Is All You Need."
+
+A transformer consists of:
+
+- Tokenizer
+- Embedding Layer
+- Positional Encoding
+- Multi-Head Self Attention
+- Feed Forward Network
+- Layer Normalization
+
+Transformers process all words simultaneously rather than sequentially, making them highly efficient.
+
+------------------------------------------------------------
+
+## Embeddings
+
+Embeddings are dense numerical vector representations of text.
+
+For example:
+
+Dog -> [0.24, -0.13, 0.98, ...]
+
+Cat -> [0.26, -0.11, 0.91, ...]
+
+Words with similar meanings have embedding vectors located close together in vector space.
+
+Embeddings allow machines to understand semantic similarity between words and documents.
+
+------------------------------------------------------------
+
+## Vector Databases
+
+A vector database stores embedding vectors instead of traditional rows and columns.
+
+Popular vector databases include:
+
+- ChromaDB
+- Pinecone
+- Weaviate
+- Milvus
+- FAISS
+
+When a user asks a question, the query is converted into an embedding vector. The database searches for vectors that are closest using similarity search algorithms.
+
+------------------------------------------------------------
+
+## Retrieval-Augmented Generation (RAG)
+
+Retrieval-Augmented Generation (RAG) combines information retrieval with Large Language Models.
+
+The workflow is:
+
+1. User asks a question.
+2. Question is converted into embeddings.
+3. Similar document chunks are retrieved.
+4. Retrieved chunks are sent to the LLM.
+5. LLM generates the final answer using retrieved context.
+
+Benefits of RAG:
+
+- Reduces hallucinations.
+- Answers based on company documents.
+- No need to retrain the LLM.
+- Documents can be updated easily.
+
+------------------------------------------------------------
+
+## ChromaDB
+
+ChromaDB is an open-source vector database.
+
+Features:
+
+- Stores embeddings locally.
+- Fast similarity search.
+- Easy integration with LangChain.
+- Persistent storage.
+- Lightweight.
+
+It is commonly used in beginner and intermediate RAG projects.
+
+------------------------------------------------------------
+
+## LangChain
+
+LangChain is a framework for building applications powered by Large Language Models.
+
+It provides:
+
+- Document Loaders
+- Text Splitters
+- Embedding Models
+- Vector Stores
+- Retrievers
+- Prompt Templates
+- Chains
+- Agents
+- Memory
+
+LangChain simplifies the development of RAG applications.
+
+------------------------------------------------------------
+
+## Chunking
+
+Chunking is the process of splitting large documents into smaller pieces before generating embeddings.
+
+Common chunk sizes are:
+
+- 300 characters
+- 500 characters
+- 1000 characters
+
+Overlap is usually between 50 and 200 characters.
+
+Proper chunking significantly improves retrieval quality.
+
+------------------------------------------------------------
+
+## Large Language Models
+
+Large Language Models (LLMs) are neural networks trained on massive text datasets.
+
+Examples include:
+
+- GPT-4
+- Llama 3
+- Gemma
+- Mistral
+- DeepSeek
+- Claude
+
+LLMs predict the next token repeatedly until a complete response is generated.
+
+------------------------------------------------------------
+
+## Groq
+
+Groq provides ultra-fast inference for Large Language Models.
+
+Advantages include:
+
+- Extremely low latency.
+- Fast response generation.
+- Supports models like Llama 3 and Gemma.
+- Simple API integration.
+- Cost-effective inference.
+
+Groq hosts the model; developers simply send prompts using an API.
+
+------------------------------------------------------------
+
+## Prompt Engineering
+
+Prompt Engineering is the practice of designing prompts that guide an LLM toward better outputs.
+
+A good prompt typically includes:
+
+- Role
+- Task
+- Context
+- Constraints
+- Output format
+
+Providing retrieved context in a RAG application greatly improves answer quality.
+
+------------------------------------------------------------
+
+## Semantic Search
+
+Semantic search finds information based on meaning rather than exact keywords.
+
+Traditional search:
+
+Query: "fast automobile"
+
+Returns documents containing the exact words.
+
+Semantic Search:
+
+Query: "fast automobile"
+
+Can retrieve documents discussing "sports cars" because embeddings capture semantic meaning.
+
+------------------------------------------------------------
+
+## Advantages of RAG
+
+- Uses private documents.
+- Prevents hallucinations.
+- Works with PDFs, DOCX, TXT, CSV, and websites.
+- No model retraining required.
+- Answers remain up-to-date.
+- Cost efficient.
+- Easy to scale.
+
+------------------------------------------------------------
+
+## Typical RAG Pipeline
+
+Load Documents
+        ↓
+Split into Chunks
+        ↓
+Generate Embeddings
+        ↓
+Store in ChromaDB
+        ↓
+User Question
+        ↓
+Convert Question to Embedding
+        ↓
+Similarity Search
+        ↓
+Retrieve Top-k Chunks
+        ↓
+Send Context + Question to Groq LLM
+        ↓
+Generate Final Answer
